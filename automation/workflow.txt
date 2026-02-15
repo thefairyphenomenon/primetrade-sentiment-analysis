@@ -1,0 +1,61 @@
+🟢 Node 1 — Trigger
+
+Type: Cron
+Purpose: Run once per day
+
+Config:
+
+Time: Daily (e.g. 9:00 UTC)
+
+🟡 Node 2 — Fetch Market Sentiment
+
+Type: HTTP Request
+Purpose: Getting Fear & Greed index
+
+Input:
+
+API / CSV source
+
+🔵 Node 3 — Run Analysis Script
+
+Type: Execute Command / Python
+Purpose: Running Python script
+-> python run_daily_pipeline.py
+
+What this script does:
+1. Loads yesterday’s trades
+2. Merges with sentiment
+3. Computes daily metrics
+4. Saves outputs
+
+🟣 Node 4 — Apply Strategy Rules
+
+Type: IF node
+Purpose: Applying decision logic
+
+IF sentiment == "Fear"
+-> Reduce risk / flag high-activity traders
+
+IF sentiment == "Greed"
+-> Allow selective increase in activity
+
+🔴 Node 5 — Notify / Log
+
+Type: Email / Slack / Webhook
+Purpose: Sending insight summary
+
+Sentiment: FEAR
+Action: Reduce activity for high-frequency traders
+Risk Level: Elevated
+
+# FINAL FLOW
+
+[Cron Trigger]
+      |
+[Fetch Sentiment]
+      |
+[Run Analysis Script]
+      |
+[Apply Strategy Rules]
+      |
+[Send Alert / Log Output]
